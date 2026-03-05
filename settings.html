@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkSpace Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <!-- Header med Hamburger -->
+    <header>
+        <h1>SparkSpace</h1>
+        <div class="hamburger-container">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="dropdown-menu" id="dropdown-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Settings Section -->
+    <main class="settings-container">
+        <h2>Settings</h2>
+
+        <!-- Display Username -->
+        <div class="setting-item">
+            <span>Username:</span>
+            <span id="username-display">SparkUserXX</span>
+        </div>
+
+        <!-- Reset App Button -->
+        <div class="setting-item">
+            <button id="reset-app">Reset App</button>
+        </div>
+
+        <!-- Info -->
+        <div class="setting-item">
+            <p>This is a local test version. All posts are saved locally in your browser.</p>
+        </div>
+    </main>
+
+    <script>
+        // Hamburger functionality
+        const hamburger = document.getElementById('hamburger');
+const dropdownMenu = document.getElementById('dropdown-menu');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+});
+
+        // Reset App Button
+        const resetButton = document.getElementById('reset-app');
+        resetButton.addEventListener('click', () => {
+            if(confirm("Are you sure you want to reset your app?")){
+                localStorage.clear();
+                alert("App reset!");
+                location.reload();
+            }
+        });
+
+        // Display generated username from localStorage
+        const usernameDisplay = document.getElementById('username-display');
+        let username = localStorage.getItem('sparkUsername');
+        if(!username){
+            username = 'SparkUser' + Math.floor(Math.random() * 1000);
+            localStorage.setItem('sparkUsername', username);
+        }
+        usernameDisplay.textContent = username;
+    </script>
+</body>
+</html>

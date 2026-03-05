@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header med Hamburger -->
+    <header>
+        <h1>SparkSpace</h1>
+        <!-- Prototype note under rubriken -->
+        <p class="prototype-note">⚡ Early Prototype – All posts are local. No login or backend yet!</p>
+        
+        <div class="hamburger-container">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="dropdown-menu" id="dropdown-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters">
+        <button data-category="all">All</button>
+        <button data-category="art">Art</button>
+        <button data-category="tech">Tech</button>
+        <button data-category="psychology">Psychology</button>
+        <button data-category="environment">Environment</button>
+        <button data-category="projects">Projects</button>
+        <button data-category="discussion">Discussion</button>
+    </section>
+
+    <!-- New Post Form -->
+    <section class="new-post">
+        <h2>Create a New Post</h2>
+        <input type="text" id="post-title" placeholder="Post title">
+        <textarea id="post-content" placeholder="Write something..."></textarea>
+        <select id="post-category">
+            <option value="art">Art</option>
+            <option value="tech">Tech</option>
+            <option value="psychology">Psychology</option>
+            <option value="environment">Environment</option>
+            <option value="projects">Projects</option>
+            <option value="discussion">Discussion</option>
+        </select>
+
+        <!-- Slide toggle for anonymous post -->
+        <label class="switch">
+            <input type="checkbox" id="post-anonymous">
+            <span class="slider"></span>
+        </label>
+        <span class="switch-label">Post anonymously</span>
+
+        <button id="post-button">Post</button>
+    </section>
+
+    <!-- Feed -->
+    <main class="feed">
+        <!-- Example post -->
+        <article class="post" data-category="art" data-author="SparkUser">
+            <h2>Drawing Challenge Day 1</h2>
+            <p>Today we start with a nature-themed drawing. Join in and share your results!</p>
+            <div class="comments">
+                <p><strong>Comments:</strong></p>
+                <ul>
+                    <li>So inspiring! I’ll give it a try.</li>
+                    <li>Tip: Use watercolors for bright colors.</li>
+                </ul>
+                <input type="text" placeholder="Write a comment...">
+            </div>
+        </article>
+
+        <article class="post" data-category="tech" data-author="SparkUser">
+            <h2>Mini Project: Build a Small Web App</h2>
+            <p>We are testing building a small to-do app together. Share your projects here!</p>
+            <div class="comments">
+                <p><strong>Comments:</strong></p>
+                <ul>
+                    <li>I already started with HTML/CSS.</li>
+                </ul>
+                <input type="text" placeholder="Write a comment...">
+            </div>
+        </article>
+
+        <article class="post" data-category="environment" data-author="SparkUser">
+            <h2>Clean a Park</h2>
+            <p>We encourage everyone to spend an hour a week cleaning their local environment. Share pictures of what you do!</p>
+            <div class="comments">
+                <p><strong>Comments:</strong></p>
+                <ul>
+                    <li>I did it yesterday, felt great!</li>
+                </ul>
+                <input type="text" placeholder="Write a comment...">
+            </div>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

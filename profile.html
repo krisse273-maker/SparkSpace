@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkSpace - Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Header med Hamburger -->
+    <header class="header-container">
+        <h1>SparkSpace</h1>
+        <div class="hamburger-container">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="dropdown-menu" id="dropdown-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-container">
+        <div class="profile-header">
+            <div class="user-info">
+                <h2>SparkUser</h2>
+                <p class="bio">Just a creative mind exploring ideas and sharing posts on SparkSpace.</p>
+                <button class="edit-profile-btn">Edit Profile</button>
+            </div>
+        </div>
+
+        <div class="user-posts">
+            <h3>Posts</h3>
+
+            <article class="post">
+                <h4>My First Art Post</h4>
+                <p>Sharing a digital sketch I made today!</p>
+            </article>
+
+            <article class="post">
+                <h4>Tech Tips</h4>
+                <p>Some quick tips for building small web apps efficiently.</p>
+            </article>
+
+            <article class="post">
+                <h4>Environmental Action</h4>
+                <p>Visited a local park to help clean up and plant trees!</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Hamburger JS -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const dropdown = document.getElementById('dropdown-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Stäng menyn när man klickar utanför
+        window.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
